@@ -1,10 +1,21 @@
+<%
+  const pageTitle = typeof title !== 'undefined' && title ? title : 'RHOEGO | 모던 미니멀 패션 스토어';
+  const pageDescription = typeof metaDescription !== 'undefined' && metaDescription
+    ? metaDescription
+    : '절제된 실루엣과 차분한 감각을 제안하는 모던 미니멀 의류 스토어 RHOEGO입니다.';
+%>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title><%= typeof title !== 'undefined' && title ? title : 'CLOSET | 모던 미니멀 패션 스토어' %></title>
-  <link rel="icon" href="data:," />
+  <title><%= pageTitle %></title>
+  <meta name="description" content="<%= pageDescription %>" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RHOEGO" />
+  <meta property="og:title" content="<%= pageTitle %>" />
+  <meta property="og:description" content="<%= pageDescription %>" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
@@ -23,7 +34,9 @@
         <span></span>
       </button>
 
-      <a href="/" class="brand-logo">CLOSET</a>
+      <a href="/" class="brand-logo" aria-label="RHOEGO 홈">
+        <img src="/images/rhoego-logo.svg" alt="RHOEGO" class="brand-logo-img" />
+      </a>
 
       <nav class="main-nav" aria-label="주 메뉴">
         <ul class="nav-list">
@@ -75,7 +88,9 @@
     <div class="mobile-nav-backdrop" id="mobileNavBackdrop" hidden></div>
     <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
       <div class="mobile-drawer-header">
-        <span class="brand-logo">CLOSET</span>
+        <span class="brand-logo">
+          <img src="/images/rhoego-logo.svg" alt="RHOEGO" class="brand-logo-img" />
+        </span>
         <button type="button" class="mobile-close-btn" id="mobileCloseBtn" aria-label="메뉴 닫기">&times;</button>
       </div>
 

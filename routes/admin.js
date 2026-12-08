@@ -134,7 +134,7 @@ function collectAllOrders(memberRows) {
 
 function renderAdminNotFound(res, heading, message) {
   return res.status(404).render('error', {
-    title: `${heading} | CLOSET`,
+    title: `${heading} | RHOEGO 관리자`,
     statusCode: 404,
     heading,
     message,
@@ -188,7 +188,7 @@ router.get('/', async (req, res, next) => {
     }
 
     return res.render('admin/dashboard', {
-      title: '관리자 대시보드 | CLOSET',
+      title: '관리자 대시보드 | RHOEGO 관리자',
       stats: {
         totalProducts: Number(productStats.totalProducts) || 0,
         soldOutProducts: Number(productStats.soldOutProducts) || 0,
@@ -248,7 +248,7 @@ router.get('/products', async (req, res, next) => {
     }));
 
     return res.render('admin/products', {
-      title: '상품 관리 | CLOSET 관리자',
+      title: '상품 관리 | RHOEGO 관리자',
       products,
       categories: VALID_CATEGORIES,
       activeCategory,
@@ -263,7 +263,7 @@ router.get('/products', async (req, res, next) => {
 // 상품 등록 폼
 router.get('/products/new', (req, res) => {
   return res.render('admin/product-form', {
-    title: '상품 등록 | CLOSET 관리자',
+    title: '상품 등록 | RHOEGO 관리자',
     isEdit: false,
     productId: null,
     categories: VALID_CATEGORIES,
@@ -286,7 +286,7 @@ router.post('/products', async (req, res, next) => {
   const { error, data, formData } = validateProductInput(req.body);
   if (error) {
     return res.status(400).render('admin/product-form', {
-      title: '상품 등록 | CLOSET 관리자',
+      title: '상품 등록 | RHOEGO 관리자',
       isEdit: false,
       productId: null,
       categories: VALID_CATEGORIES,
@@ -339,7 +339,7 @@ router.get('/products/:id/edit', async (req, res, next) => {
 
     const product = rows[0];
     return res.render('admin/product-form', {
-      title: '상품 수정 | CLOSET 관리자',
+      title: '상품 수정 | RHOEGO 관리자',
       isEdit: true,
       productId: product.id,
       categories: VALID_CATEGORIES,
@@ -370,7 +370,7 @@ router.post('/products/:id/edit', async (req, res, next) => {
   const { error, data, formData } = validateProductInput(req.body);
   if (error) {
     return res.status(400).render('admin/product-form', {
-      title: '상품 수정 | CLOSET 관리자',
+      title: '상품 수정 | RHOEGO 관리자',
       isEdit: true,
       productId,
       categories: VALID_CATEGORIES,
@@ -480,7 +480,7 @@ router.get('/members', async (req, res, next) => {
     });
 
     return res.render('admin/members', {
-      title: '회원 관리 | CLOSET 관리자',
+      title: '회원 관리 | RHOEGO 관리자',
       members,
       activeRole,
       searchTerm,
@@ -516,7 +516,7 @@ router.get('/members/:id', async (req, res, next) => {
       .reduce((sum, o) => sum + (Number(o.total_price) || 0), 0);
 
     return res.render('admin/member-detail', {
-      title: `회원 상세 (${row.userid}) | CLOSET 관리자`,
+      title: `회원 상세 (${row.userid}) | RHOEGO 관리자`,
       member: {
         id: row.id,
         userid: row.userid,
@@ -639,7 +639,7 @@ router.get('/orders', async (req, res, next) => {
     }
 
     return res.render('admin/orders', {
-      title: '주문 관리 | CLOSET 관리자',
+      title: '주문 관리 | RHOEGO 관리자',
       orders,
       statuses: ORDER_STATUSES,
       activeStatus,
@@ -678,7 +678,7 @@ router.get('/orders/:memberId/:orderId', async (req, res, next) => {
     }
 
     return res.render('admin/order-detail', {
-      title: `주문 관리 (${order.order_id}) | CLOSET 관리자`,
+      title: `주문 관리 (${order.order_id}) | RHOEGO 관리자`,
       member: {
         id: member.id,
         userid: member.userid,

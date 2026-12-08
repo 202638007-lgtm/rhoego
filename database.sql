@@ -1,9 +1,9 @@
 
-CREATE DATABASE IF NOT EXISTS closet_db
+CREATE DATABASE IF NOT EXISTS rhoego_db
 DEFAULT CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 
-USE closet_db;
+USE rhoego_db;
 
 -- 1. 상품 테이블
 CREATE TABLE IF NOT EXISTS products (

@@ -33,8 +33,8 @@ app.use(express.json());
 // Session setup
 app.use(
   session({
-    name: 'closet.sid',
-    secret: process.env.SESSION_SECRET || 'closet-dev-fallback-secret',
+    name: 'rhoego.sid',
+    secret: process.env.SESSION_SECRET || 'rhoego-dev-fallback-secret',
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -117,7 +117,7 @@ async function startServer() {
   }
 
   app.listen(PORT, () => {
-    console.log(`[Server] CLOSET server is running on http://localhost:${PORT}`);
+    console.log(`[Server] RHOEGO server is running on http://localhost:${PORT}`);
   });
 }
 

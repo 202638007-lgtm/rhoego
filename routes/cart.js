@@ -32,7 +32,7 @@ router.get('/', requireAuth, async (req, res, next) => {
     const rawCart = parseCartJson(memberRows[0].cart_json);
     if (rawCart.length === 0) {
       return res.render('cart/index', {
-        title: '장바구니 | CLOSET',
+        title: '장바구니 | RHOEGO',
         items: [],
         totalQuantity: 0,
         totalAmount: 0,
@@ -97,7 +97,7 @@ router.get('/', requireAuth, async (req, res, next) => {
     }
 
     return res.render('cart/index', {
-      title: '장바구니 | CLOSET',
+      title: '장바구니 | RHOEGO',
       items,
       totalQuantity,
       totalAmount,

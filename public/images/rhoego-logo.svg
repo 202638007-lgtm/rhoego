@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 28" role="img" aria-label="RHOEGO">
+  <g fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter">
+    <!-- R -->
+    <path d="M5.25 24 V5.25 H13.5 A4.75 4.75 0 0 1 13.5 14.75 H5.25" />
+    <path d="M12.25 14.75 L18.5 24" />
+    <!-- H -->
+    <path d="M34.25 4 V24" />
+    <path d="M47.75 4 V24" />
+    <path d="M34.25 14 H47.75" />
+    <!-- O -->
+    <ellipse cx="72" cy="14" rx="7.75" ry="8.75" />
+    <!-- E -->
+    <path d="M108.5 5.25 H96.25 V22.75 H108.5" />
+    <path d="M96.25 14 H106.75" />
+    <!-- G -->
+    <path d="M138.7 7.8 A8 8.75 0 1 0 141 14 H133.5" />
+    <!-- O -->
+    <ellipse cx="165" cy="14" rx="7.75" ry="8.75" />
+  </g>
+</svg>

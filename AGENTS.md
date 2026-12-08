@@ -6,8 +6,10 @@
 
 ## 1. 프로젝트 목적과 기술 스택
 
-- **프로젝트명**: RHOEGO (`package.json` 패키지명: `rhoego`)
+- **공식 프로젝트명**: RHOEGO (`package.json` 패키지명: `rhoego`)
 - **프로젝트 경로**: `C:\202638007\RHOEGO`
+- **Git 원격 저장소**: `https://github.com/202638007-lgtm/rhoego.git`
+- **기본 데이터베이스 이름**: `rhoego_db`
 - **서비스 목적**: 모던 미니멀 콘셉트의 실제 의류 온라인 쇼핑몰
 - **로컬 접속 주소**: `http://localhost:3000`
 - **기술 스택**:
@@ -36,7 +38,7 @@ RHOEGO/
 │   └── db.js                   # MySQL 커넥션 풀(pool) 및 연결 테스트(testConnection)
 ├── docs/
 │   ├── PROGRESS.md             # 프로젝트 현재 상태, 완료/미확인 항목, DB 구조, 변경 이력
-│   └── RHOEGO_BRAND_RENEWAL.md # CLOSET -> RHOEGO 브랜드 리뉴얼 보고서
+│   └── RHOEGO_BRAND_RENEWAL.md # RHOEGO 브랜드 리뉴얼 보고서
 ├── middleware/
 │   ├── auth.js                 # requireAuth, requireAdmin, redirectIfAuthenticated
 │   └── csrf.js                 # ensureCsrfToken, verifyCsrfToken
@@ -106,7 +108,7 @@ RHOEGO/
   - `mysql2/promise`의 `mysql.createPool` 사용 (`waitForConnections: true`, `connectionLimit: 10`, `queueLimit: 0`, `charset: 'utf8mb4'`)
   - `testConnection()`으로 커넥션 획득 및 `conn.ping()` 검증
 - **코드에서 참조하는 환경변수 이름** (`.env` 열람 없이 코드에서 확인된 키):
-  - DB 연결: `DB_HOST` (기본 `'127.0.0.1'`), `DB_PORT` (기본 `3306`), `DB_USER` (기본 `'root'`), `DB_PASSWORD`, `DB_NAME` (코드 내 폴백 기본값은 `'closet_db'`, 운영 설정은 `.env` 우선)
+  - DB 연결: `DB_HOST` (기본 `'127.0.0.1'`), `DB_PORT` (기본 `3306`), `DB_USER` (기본 `'root'`), `DB_PASSWORD`, `DB_NAME` (코드 내 기본값 `'rhoego_db'`, 운영 설정은 `.env` 우선)
   - 서버/세션: `PORT` (기본 `3000`), `SESSION_SECRET`, `NODE_ENV`
   - 스크립트용: `ADMIN_USERID`, `ADMIN_PASSWORD`, `ADMIN_NAME`, `ADMIN_EMAIL`, `DEMO_MEMBER_USERID`, `DEMO_MEMBER_PASSWORD`, `DEMO_MEMBER_NAME`, `DEMO_MEMBER_EMAIL`, `DEMO_MEMBER_PHONE`, `DEMO_MEMBER_ADDRESS`
 - **주요 테이블 구조 (`database.sql` 기준)**:
@@ -137,7 +139,7 @@ RHOEGO/
 2. **SQL 인젝션 방지**: 모든 SQL 쿼리에 `?` placeholder를 사용하고 사용자 입력을 문자열로 직접 결합하지 않습니다. `LIKE` 검색 시 `escapeLike()`를 사용합니다.
 3. **CSRF 토큰 필수 포함**: 새로운 `POST` 폼이나 AJAX 변경 요청을 추가할 경우 반드시 `<input type="hidden" name="_csrf" value="<%= csrfToken %>" />` 또는 `x-csrf-token` 헤더를 포함합니다.
 4. **권한 검증 유지**: 로그인 필수 라우트는 `requireAuth`, 관리자 라우트는 `requireAdmin`을 적용하며 회원가입/시드 경로에서 클라이언트 입력으로 `role`을 받지 않습니다.
-5. **기존 기술 식별자 변경 주의**: `app.js` 및 `routes/auth.js`의 세션 쿠키명 `'closet.sid'`, `app.js`의 폴백 시크릿 `'closet-dev-fallback-secret'`, `config/db.js`의 폴백 DB명 `'closet_db'` 등 레거시 식별자는 영향 범위 확인 및 사용자 승인 후 변경합니다.
+5. **기술 식별자 및 세션 보안 관리**: `app.js`와 `routes/auth.js`의 세션 쿠키명은 `'rhoego.sid'`로 통일되어 있으며, `app.js`의 `'rhoego-dev-fallback-secret'`은 개발용 폴백일 뿐이므로 실제 운영 환경(`NODE_ENV === 'production'`)에서는 반드시 안전한 `SESSION_SECRET` 환경변수를 사용해야 합니다. `config/db.js`, `database.sql`, `.env.example`의 기본 DB 이름은 `'rhoego_db'`를 사용합니다.
 6. **중복 구현 금지**: 장바구니/주문 JSON 파싱, 옵션 파싱, 날짜 포맷, 입력 검증은 `utils/cart.js`, `utils/orders.js` 등 기존 유틸을 재사용합니다.
 
 ---
@@ -145,7 +147,7 @@ RHOEGO/
 ## 7. 데이터베이스 변경 시 백업 원칙
 
 1. **사전 백업 확인**: 테이블 스키마 변경, 컬럼 추가/수정, 데이터 일괄 수정·마이그레이션, 시드 실행 전 반드시 `mysqldump` 등으로 백업을 수행하고 백업 파일 존재 및 크기를 확인합니다.
-2. **데이터 보존**: 기존 회원 및 상품 데이터를 임의로 삭제(`DELETE`/`TRUNCATE`/`DROP`)하거나 초기화하지 않습니다.
+2. **데이터 보존**: 기존 `closet_db` 데이터베이스와 기존 회원·상품 데이터는 백업 및 데이터 보존을 위해 임의로 삭제(`DELETE`/`TRUNCATE`/`DROP`/`RENAME DATABASE`)하거나 초기화하지 않습니다.
 3. **트랜잭션 사용**: 재고/주문/권한 등 정합성이 중요한 DB 변경 로직은 `conn.beginTransaction()`, `FOR UPDATE`, `commit()`, `rollback()` 패턴을 유지합니다.
 4. **백업 파일 Git 제외**: 백업 파일(`*.bak`, `*.backup`, `*.dump`, `*.sql.bak`, `*.sql.gz`, `backup/`, `backups/`)은 절대 Git에 추가하지 않습니다.
 
@@ -182,7 +184,17 @@ RHOEGO/
 
 ---
 
-## 10. AI 개발 작업 규칙
+## 10. 프로젝트 핵심 원칙 및 AI 개발 작업 규칙
+
+### 프로젝트 핵심 원칙
+- 현재 프로젝트의 공식 명칭은 `RHOEGO`입니다.
+- Git 원격 저장소는 `https://github.com/202638007-lgtm/rhoego.git` 입니다.
+- 기본 데이터베이스 이름은 `rhoego_db`입니다.
+- `.env`는 열람하거나 출력하거나 수정하지 않습니다.
+- 기존 `closet_db`는 보존하며 임의로 삭제하지 않습니다.
+- `app.js`의 `'rhoego-dev-fallback-secret'`은 개발용 폴백 시크릿일 뿐이며, 실제 운영 환경에서는 반드시 안전한 `SESSION_SECRET` 환경변수를 설정해야 합니다.
+
+### AI 개발 작업 규칙 (13개 항목)
 
 모든 AI 에이전트 및 개발 도구는 본 프로젝트에서 작업할 때 아래 13개 규칙을 반드시 준수합니다.
 

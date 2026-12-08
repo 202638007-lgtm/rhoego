@@ -107,7 +107,7 @@ router.get('/', requireAuth, async (req, res, next) => {
       .sort((a, b) => new Date(b.order_date) - new Date(a.order_date));
 
     return res.render('orders/list', {
-      title: '주문 내역 | CLOSET',
+      title: '주문 내역 | RHOEGO',
       orders,
       formatKoreanDateTime,
     });
@@ -160,7 +160,7 @@ router.get('/checkout', requireAuth, async (req, res, next) => {
     const checkoutToken = createCheckoutToken(req);
 
     return res.render('orders/checkout', {
-      title: '주문서 작성 | CLOSET',
+      title: '주문서 작성 | RHOEGO',
       items: built.items,
       totalQuantity: built.totalQuantity,
       totalPrice: built.totalPrice,
@@ -222,7 +222,7 @@ router.post('/', requireAuth, async (req, res, next) => {
 
       const freshToken = createCheckoutToken(req);
       return res.status(400).render('orders/checkout', {
-        title: '주문서 작성 | CLOSET',
+        title: '주문서 작성 | RHOEGO',
         items: built.items,
         totalQuantity: built.totalQuantity,
         totalPrice: built.totalPrice,
@@ -371,13 +371,13 @@ router.get('/complete/:orderId', requireAuth, async (req, res, next) => {
 
     if (!order) {
       return res.status(404).render('orders/not-found', {
-        title: '주문을 찾을 수 없습니다 | CLOSET',
+        title: '주문을 찾을 수 없습니다 | RHOEGO',
         message: '요청하신 주문 내역을 찾을 수 없습니다.',
       });
     }
 
     return res.render('orders/complete', {
-      title: '주문 완료 | CLOSET',
+      title: '주문 완료 | RHOEGO',
       order,
       formatKoreanDateTime,
     });
@@ -406,13 +406,13 @@ router.get('/:orderId', requireAuth, async (req, res, next) => {
 
     if (!order) {
       return res.status(404).render('orders/not-found', {
-        title: '주문을 찾을 수 없습니다 | CLOSET',
+        title: '주문을 찾을 수 없습니다 | RHOEGO',
         message: '해당 주문 내역이 존재하지 않거나 조회 권한이 없습니다.',
       });
     }
 
     return res.render('orders/detail', {
-      title: `주문 상세 (${order.order_id}) | CLOSET`,
+      title: `주문 상세 (${order.order_id}) | RHOEGO`,
       order,
       formatKoreanDateTime,
     });

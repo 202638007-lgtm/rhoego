@@ -58,7 +58,7 @@ function validateRegisterInput(body) {
 // 회원가입 페이지
 router.get('/register', redirectIfAuthenticated, (req, res) => {
   res.render('auth/register', {
-    title: '회원가입 | CLOSET',
+    title: '회원가입 | RHOEGO',
     error: null,
     formData: {},
   });
@@ -69,7 +69,7 @@ router.post('/register', redirectIfAuthenticated, async (req, res, next) => {
   const { error, data, formData } = validateRegisterInput(req.body);
   if (error) {
     return res.status(400).render('auth/register', {
-      title: '회원가입 | CLOSET',
+      title: '회원가입 | RHOEGO',
       error,
       formData,
     });
@@ -87,7 +87,7 @@ router.post('/register', redirectIfAuthenticated, async (req, res, next) => {
         ? '이미 사용 중인 아이디입니다.'
         : '이미 가입된 이메일입니다.';
       return res.status(409).render('auth/register', {
-        title: '회원가입 | CLOSET',
+        title: '회원가입 | RHOEGO',
         error: message,
         formData,
       });
@@ -110,7 +110,7 @@ router.post('/register', redirectIfAuthenticated, async (req, res, next) => {
   } catch (err) {
     if (err.code === 'ER_DUP_ENTRY') {
       return res.status(409).render('auth/register', {
-        title: '회원가입 | CLOSET',
+        title: '회원가입 | RHOEGO',
         error: '이미 사용 중인 아이디 또는 이메일입니다.',
         formData,
       });
@@ -122,7 +122,7 @@ router.post('/register', redirectIfAuthenticated, async (req, res, next) => {
 // 로그인 페이지
 router.get('/login', redirectIfAuthenticated, (req, res) => {
   res.render('auth/login', {
-    title: '로그인 | CLOSET',
+    title: '로그인 | RHOEGO',
     error: null,
     userid: '',
   });
@@ -135,7 +135,7 @@ router.post('/login', redirectIfAuthenticated, async (req, res, next) => {
 
   if (!userid || !password) {
     return res.status(400).render('auth/login', {
-      title: '로그인 | CLOSET',
+      title: '로그인 | RHOEGO',
       error: '아이디와 비밀번호를 모두 입력해 주세요.',
       userid,
     });
@@ -149,7 +149,7 @@ router.post('/login', redirectIfAuthenticated, async (req, res, next) => {
 
     if (rows.length === 0) {
       return res.status(401).render('auth/login', {
-        title: '로그인 | CLOSET',
+        title: '로그인 | RHOEGO',
         error: '아이디 또는 비밀번호가 올바르지 않습니다.',
         userid,
       });
@@ -159,7 +159,7 @@ router.post('/login', redirectIfAuthenticated, async (req, res, next) => {
     const isMatch = await bcrypt.compare(password, member.password);
     if (!isMatch) {
       return res.status(401).render('auth/login', {
-        title: '로그인 | CLOSET',
+        title: '로그인 | RHOEGO',
         error: '아이디 또는 비밀번호가 올바르지 않습니다.',
         userid,
       });
@@ -195,7 +195,7 @@ router.post('/logout', (req, res, next) => {
   }
   return req.session.destroy((err) => {
     if (err) return next(err);
-    res.clearCookie('closet.sid');
+    res.clearCookie('rhoego.sid');
     return res.redirect('/');
   });
 });

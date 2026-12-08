@@ -35,7 +35,7 @@ router.get('/', async (req, res, next) => {
 
     if (validationError) {
       return res.status(statusCode).render('products/list', {
-        title: '상품 목록 | CLOSET',
+        title: '상품 목록 | RHOEGO',
         products: [],
         categories: VALID_CATEGORIES,
         activeCategory: '',
@@ -68,10 +68,10 @@ router.get('/', async (req, res, next) => {
     const [rows] = await pool.execute(sql, params);
 
     const pageTitle = rawCategory
-      ? `${rawCategory} | CLOSET`
+      ? `${rawCategory} | RHOEGO`
       : rawSearch
-        ? `'${rawSearch}' 검색 결과 | CLOSET`
-        : '전체 상품 | CLOSET';
+        ? `'${rawSearch}' 검색 결과 | RHOEGO`
+        : '전체 상품 | RHOEGO';
 
     return res.render('products/list', {
       title: pageTitle,
@@ -91,7 +91,7 @@ router.get('/:id', async (req, res, next) => {
   const rawId = typeof req.params.id === 'string' ? req.params.id.trim() : '';
   if (!/^[1-9]\d*$/.test(rawId)) {
     return res.status(404).render('products/not-found', {
-      title: '상품을 찾을 수 없습니다 | CLOSET',
+      title: '상품을 찾을 수 없습니다 | RHOEGO',
       message: '올바르지 않은 상품 번호입니다.',
     });
   }
@@ -109,7 +109,7 @@ router.get('/:id', async (req, res, next) => {
 
     if (rows.length === 0) {
       return res.status(404).render('products/not-found', {
-        title: '상품을 찾을 수 없습니다 | CLOSET',
+        title: '상품을 찾을 수 없습니다 | RHOEGO',
         message: '요청하신 상품이 존재하지 않거나 판매가 종료되었습니다.',
       });
     }
@@ -119,7 +119,7 @@ router.get('/:id', async (req, res, next) => {
     const colors = parseProductOptions(product.colors);
 
     return res.render('products/detail', {
-      title: `${product.name} | CLOSET`,
+      title: `${product.name} | RHOEGO`,
       product,
       sizes,
       colors,

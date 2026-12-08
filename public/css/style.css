@@ -134,11 +134,19 @@ textarea {
 }
 
 .brand-logo {
+  display: inline-flex;
+  align-items: center;
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: 0.24em;
   color: var(--color-black);
   white-space: nowrap;
+}
+
+.brand-logo-img {
+  display: block;
+  height: 22px;
+  width: auto;
 }
 
 .main-nav {
@@ -1578,10 +1586,18 @@ textarea {
 }
 
 .footer-logo {
+  display: inline-flex;
+  align-items: center;
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.24em;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.footer-logo-img {
+  display: block;
+  height: 20px;
+  width: auto;
 }
 
 .footer-tagline {
@@ -1726,6 +1742,14 @@ textarea {
   .brand-logo {
     margin: 0 auto;
     font-size: 1.2rem;
+  }
+
+  .brand-logo-img {
+    height: 19px;
+  }
+
+  .mobile-drawer-header .brand-logo {
+    margin: 0;
   }
 
   .hero-section {

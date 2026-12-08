@@ -29,7 +29,7 @@ function requireAdmin(req, res, next) {
       return res.status(403).json({ message: '접근 권한이 없습니다.' });
     }
     return res.status(403).render('error', {
-      title: '접근 권한 없음 | CLOSET',
+      title: '접근 권한 없음 | RHOEGO',
       statusCode: 403,
       heading: '접근 권한이 없습니다.',
       message: '관리자만 접근할 수 있는 페이지입니다.',
